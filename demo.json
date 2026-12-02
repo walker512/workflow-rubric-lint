@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "start": "intake",
+  "acceptable_labels": ["closed", "referred"],
+  "states": [
+    {"id": "intake"},
+    {"id": "evidence-attached"},
+    {"id": "reviewed"},
+    {"id": "closed", "terminal_label": "closed", "requires": ["evidence-attached", "reviewed"]},
+    {"id": "manual-referral", "terminal_label": "referred"}
+  ],
+  "transitions": [
+    {"from": "intake", "event": "attach-evidence", "to": "evidence-attached"},
+    {"from": "intake", "event": "missing-information", "to": "manual-referral"},
+    {"from": "evidence-attached", "event": "finish-review", "to": "reviewed"},
+    {"from": "reviewed", "event": "wrap-up", "to": "closed"}
+  ]
+}
